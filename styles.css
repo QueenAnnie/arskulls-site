@@ -121,3 +121,5 @@ article.post p { margin: 0 0 16px; }
 blockquote.card { margin: 0; }
 blockquote.card p { margin: 0 0 10px; font-style: italic; }
 blockquote cite { color: var(--stone); font-style: normal; letter-spacing: 1px; }
+/* About photo: keep faces in view when the frame crops the picture */
+.pic[data-src="img/about_pic.jpg"] img { object-position: center 30%; }
