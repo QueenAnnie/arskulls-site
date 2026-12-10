@@ -123,3 +123,16 @@ blockquote.card p { margin: 0 0 10px; font-style: italic; }
 blockquote cite { color: var(--stone); font-style: normal; letter-spacing: 1px; }
 /* About photo: keep faces in view when the frame crops the picture */
 .pic[data-src="img/about_pic.jpg"] img { object-position: center 30%; }
+
+/* ---------- Match Skull Quote's typography ---------- */
+html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-size: 18px; line-height: 1.5; color: var(--ink); }
+.brand { font-size: 18px; }
+h1 { font-weight: 300; font-size: clamp(44px, 12vw, 64px); line-height: 1; letter-spacing: 1px; }
+h2 { font-weight: 400; font-size: clamp(24px, 4vw, 30px); line-height: 1.15; letter-spacing: 2px; }
+h3 { font-weight: 400; font-size: 21px; letter-spacing: 2px; }
+.tagline { font-size: 21px; }
+.lead { font-size: 19px; }
+summary { font-size: 19px; }
+.btn { font-size: 18px; }
+footer { font-size: 17px; letter-spacing: 1px; }
