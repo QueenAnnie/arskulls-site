@@ -4,38 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ané Remmers | Skull Artist | AR Skulls</title>
-<meta name="description" content="Hand-painted skulls by Ané Remmers, skull artist in Johannesburg. Where hunting meets artistry.">
+<title>South Africa Skull Artist | Ané Remmers Skull Artist</title>
+<meta name="description" content="Hunting trophies and other African animal skulls turned into works of art by Johannesburg skull artist Ané Remmers.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Ané Remmers<br>Skull Artist</h1>
+      <h1>Ané<br>Remmers<br>Skull Artist</h1>
       <p class="tagline">Where hunting meets artistry</p>
-      <div class="btns"><a class="btn solid" href="https://quote.arskulls.com">Get a quote</a><a class="btn line" href="services.html">My services</a></div>
-      <div class="pic" data-src="img/hero.jpg" data-alt="Hand-painted skull by Ané Remmers"></div>
+      <div class="btns"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfQ9z0qShfvWob7qsg_RwXpuuv-7hec4V25VyEInNgTpGNNXQ/viewform?usp=sf_link">Work with me</a><a class="btn line" href="https://quote.arskulls.com">Get a quote</a></div>
+      <div class="pic" data-src="img/Stories.jpg" data-alt="Painted skull by Ané Remmers"></div>
+      <p class="lead" style="margin:36px auto 0">Hunting trophies and other African animal skulls turned into works of art by Johannesburg skull artist Ané Remmers.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap split">
       <div>
-        <h2>Hand-painted skulls</h2>
-        <p class="lead">I'm a self-taught skull artist in Johannesburg. I turn hunting trophies and African animal skulls into one-of-a-kind artwork, painted by hand on properly cleaned European mounts.</p>
-        <div class="btns"><a class="btn line" href="about.html">About me</a></div>
+        <h2>Services</h2>
+        <p>AR Skulls uses only high-quality European mounts to create works of art on this unique canvas.</p>
+        <p>Our services include, but are not limited to, the following:</p>
+        <ul class="list">
+          <li>Hunting trophy decoration</li>
+          <li>Pet memorials</li>
+          <li>Hand-painted skulls available for purchase upon request</li>
+        </ul>
+        <p>Have an idea for something not listed above? We are always open to new suggestions! Nothing is impossible.</p>
+        <div class="btns"><a class="btn line" href="services.html">More about my services</a></div>
       </div>
-      <div class="cards">
-        <div class="card"><h3>Hunting trophies</h3><p>Your trophy, painted to honour the hunt.</p></div>
-        <div class="card"><h3>Pet memorials</h3><p>A lasting, beautiful tribute.</p></div>
-        <div class="card"><h3>Skulls for sale</h3><p>Finished pieces, ready to take home.</p></div>
-      </div>
+      <div class="pic" data-src="img/services_pic.jpg" data-alt="Hand-painted skull"></div>
     </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap"><p>Unmatched quality and longevity in every piece. We use only the highest quality cleaned skulls to create unique, long-lasting works of art.</p></div>
   </section>
 
   <section>
@@ -46,12 +54,13 @@
   </section>
 </main>
 
-<script src="content.js?v=1"></script>
+<script src="content.js?v=2"></script>
 <script>
   document.getElementById("available").innerHTML = window.AVAILABLE.map(function (a) {
-    return '<figure><div class="pic" data-src="' + a.file + '" data-alt="' + a.title + '"></div><figcaption><strong>' + a.title + "</strong><br>" + a.text + "</figcaption></figure>";
+    return '<a class="piece" href="artwork.html?id=' + a.id + '"><div class="pic" data-src="' + a.file + '" data-alt="' + a.title.replace(/"/g, "&quot;") + '"></div>' +
+      '<div class="piece-t">' + a.title + '</div><div class="muted">' + a.price + '</div><div class="more">Read more</div></a>';
   }).join("");
 </script>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=2"></script>
 </body>
 </html>

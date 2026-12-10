@@ -19,7 +19,8 @@ Same look as Skull Quote: black, Cormorant Garamond, stone colour.
 - Text is in Ané's voice: "I", never "we".
 - Address shows the suburb only (Randpark Ridge, Johannesburg).
 - No passwords, client details, costs or private information in this repo: it is public.
-- First draft text was written from a summary of the old site and is to be replaced with Ané's own words.
+- Text is copied from the old arskulls.com (Ané asked for it unchanged; only obvious typos fixed). Testimonials are exactly as clients wrote them.
+- Photo file names match the old site, so the old photos can be dropped straight into `img/` and `img/gallery/`.
 
 ## Going live (later)
 1. Remove `noindex` from every page and delete `robots.txt`.

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Available Artwork | Ané Remmers Skull Artist</title>
+<meta name="description" content="Hand-painted skulls for sale by Johannesburg skull artist Ané Remmers.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<main>
+  <section>
+    <div class="wrap split" id="piece"></div>
+  </section>
+</main>
+<script src="content.js?v=2"></script>
+<script>
+  (function () {
+    var id = new URLSearchParams(location.search).get("id");
+    var a = window.AVAILABLE.filter(function (x) { return x.id === id; })[0] || window.AVAILABLE[0];
+    document.title = a.title + " | Ané Remmers Skull Artist";
+    var msg = "Hi Ané, I'd like to enquire about " + a.title + " (" + a.price + ").";
+    document.getElementById("piece").innerHTML =
+      '<div class="pic" data-src="' + a.file + '" data-alt="' + a.title.replace(/"/g, "&quot;") + '"></div>' +
+      '<div><h1 style="font-size:clamp(34px,6vw,54px);margin-bottom:10px">' + a.title + '</h1>' +
+      '<p class="tagline" style="margin:0 0 20px">' + a.price + "</p>" +
+      "<p>" + a.intro + "</p><p>" + a.body + "</p>" +
+      window.ARTWORK_NOTES.map(function (n) { return '<p class="muted">' + n + "</p>"; }).join("") +
+      '<div class="btns"><a class="btn solid" href="https://wa.me/27745244250?text=' + encodeURIComponent(msg) + '">Enquire about this art piece</a>' +
+      '<a class="btn line" href="mailto:ane@arskulls.com?subject=' + encodeURIComponent("Enquiry: " + a.title) + '">Email me</a></div>' +
+      '<p style="margin-top:26px"><a href="index.html#available" class="muted">&larr; Back to available artwork</a></p></div>';
+  })();
+</script>
+<script src="site.js?v=2"></script>
+</body>
+</html>

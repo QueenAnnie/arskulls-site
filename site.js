@@ -16,7 +16,7 @@
   };
   window.SITE = C;
 
-  var pages = [["index.html", "Home"], ["services.html", "Services"], ["about.html", "About"], ["blog.html", "Blog"], ["#contact", "Contact"]];
+  var pages = [["index.html", "Home"], ["services.html", "Services"], ["about.html", "About Me"], ["blog.html", "Blog"], ["#contact", "Contact Me"]];
   var here = location.pathname.split("/").pop() || "index.html";
   var depth = document.body.getAttribute("data-depth") === "1" ? "../" : "";
 
@@ -42,8 +42,8 @@
   contact.id = "contact";
   contact.className = "contact";
   contact.innerHTML =
-    '<div class="wrap"><h2>Send me your trophy</h2>' +
-    '<p class="lead" style="margin:0 auto">I love a good challenge. Tell me about your skull and I\'ll take it from there.</p>' +
+    '<div class="wrap"><h2>I love a good challenge.</h2>' +
+    '<p class="lead" style="margin:0 auto">Send me your trophy and let\'s see where it takes us.</p>' +
     '<div class="btns" style="justify-content:center"><a class="btn solid" href="' + C.quote + '">Get a quote</a>' +
     '<a class="btn line" href="' + C.whatsapp + '">WhatsApp me</a></div>' +
     '<div class="grid3">' +
@@ -68,7 +68,7 @@
       img.alt = box.getAttribute("data-alt") || "";
       img.loading = "lazy";
       img.onerror = function () { box.innerHTML = '<div class="ph"><div>' + SKULL + "Photo coming soon</div></div>"; };
-      img.src = depth + box.getAttribute("data-src");
+      img.src = depth + encodeURI(box.getAttribute("data-src"));
       box.appendChild(img);
     });
   };
