@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About | AR Skulls</title>
+<meta name="description" content="Ané Remmers, self-taught skull artist in Johannesburg, and a gallery of past commissions.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main>
+  <section>
+    <div class="wrap split">
+      <div class="pic" data-src="img/ane.jpg" data-alt="Ané Remmers"></div>
+      <div>
+        <h1 style="font-size:clamp(40px,7vw,64px)">About Ané</h1>
+        <p class="lead">I'm a self-taught skull artist in Johannesburg. I work mainly in acrylics, sometimes with gold leaf, and I take my inspiration from nature, especially the African bush.</p>
+        <p class="lead">I started painting skulls in 2020. Today I mostly paint commissioned hunting trophies, with the odd piece for sale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Past commissions</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="gallery"></div>
+      <p class="small" id="galleryEmpty" hidden>Photos of past commissions are coming soon.</p>
+    </div>
+  </section>
+</main>
+<script src="content.js?v=1"></script>
+<script>
+  (function () {
+    var items = window.GALLERY, on = "All";
+    var kinds = ["All"].concat(items.map(function (g) { return g.species; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort());
+    function draw() {
+      document.getElementById("filters").innerHTML = items.length ? kinds.map(function (k) {
+        return '<button type="button" data-k="' + k + '"' + (k === on ? ' class="on"' : "") + ">" + k + "</button>";
+      }).join("") : "";
+      document.getElementById("gallery").innerHTML = items.filter(function (g) { return on === "All" || g.species === on; }).map(function (g) {
+        return '<figure><div class="pic" data-src="' + g.file + '" data-alt="' + (g.caption || g.species) + '"></div>' + (g.caption ? "<figcaption>" + g.caption + "</figcaption>" : "") + "</figure>";
+      }).join("");
+      document.getElementById("galleryEmpty").hidden = items.length > 0;
+      if (window.fillPics) window.fillPics();
+    }
+    document.getElementById("filters").addEventListener("click", function (e) { if (e.target.dataset.k) { on = e.target.dataset.k; draw(); } });
+    draw();
+  })();
+</script>
+<script src="site.js?v=1"></script>
+</body>
+</html>

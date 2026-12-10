@@ -1,0 +1,109 @@
+/* AR Skulls website - same look as Skull Quote: black, Cormorant Garamond, stone colour */
+:root {
+  --bg: #000;
+  --card: #0e0e0d;
+  --line: #2a2926;
+  --ink: #e8e6da;
+  --stone: #cfccb6;
+  --muted: #9a9786;
+  --btn: #2b2826;
+  --radius: 14px;
+  --serif: 'Cormorant Garamond', 'Cormorant', Garamond, Georgia, serif;
+  --wrap: 1100px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.55;
+  font-variant-numeric: lining-nums; overflow-x: clip;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(5vw, 16px); padding-right: max(5vw, 16px); }
+
+/* ---------- Header ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(0,0,0,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.brand { text-decoration: none; text-transform: uppercase; letter-spacing: 3px; color: var(--stone); font-size: 19px; font-weight: 400; }
+nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+nav a { text-decoration: none; text-transform: uppercase; letter-spacing: 2px; font-size: 15px; color: var(--muted); }
+nav a:hover, nav a.on { color: var(--stone); }
+.menu { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--stone); padding: 6px 12px; font: inherit; cursor: pointer; }
+@media (max-width: 760px) {
+  .menu { display: block; }
+  nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #000; border-bottom: 1px solid var(--line); }
+  nav.open { display: block; }
+  nav ul { flex-direction: column; gap: 0; padding: 8px max(5vw, 16px) 16px; }
+  nav a { display: block; padding: 12px 0; font-size: 16px; }
+}
+
+/* ---------- Type ---------- */
+h1, h2, h3 { color: var(--stone); font-weight: 300; text-transform: uppercase; margin: 0; }
+h1 { font-size: clamp(44px, 9vw, 84px); line-height: .98; letter-spacing: 1px; }
+h2 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; letter-spacing: 1px; margin-bottom: 18px; }
+h3 { font-size: 22px; letter-spacing: 2px; font-weight: 400; margin-bottom: 8px; }
+.tagline { font-style: italic; font-weight: 400; color: var(--stone); font-size: clamp(22px, 3vw, 28px); margin: 18px 0 0; }
+.lead { font-size: 21px; max-width: 62ch; }
+.muted { color: var(--muted); }
+.small { font-size: 16px; color: var(--muted); font-style: italic; font-weight: 400; }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(48px, 8vw, 96px) 0; }
+section + section { border-top: 1px solid var(--line); }
+.hero { text-align: center; padding-top: clamp(56px, 10vw, 120px); }
+.hero .pic { margin: 44px auto 0; max-width: 400px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.card p { margin: 0; }
+
+/* ---------- Pictures ---------- */
+.pic { position: relative; background: #0a0a09; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.pic.wide { aspect-ratio: 4 / 3; }
+.pic .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); font-style: italic; font-size: 15px; padding: 16px; }
+.pic .ph svg { display: block; width: 38%; max-width: 120px; opacity: .7; margin: 0 auto 10px; }
+
+/* ---------- Buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero .btns { justify-content: center; }
+.btn { display: inline-block; text-decoration: none; padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: 18px; letter-spacing: .5px; }
+.btn.solid { background: var(--stone); color: #000; }
+.btn.solid:hover { background: #e0ddc8; }
+.btn.line { border: 1px solid var(--stone); color: var(--stone); }
+.btn.line:hover { background: #171612; }
+
+/* ---------- Gallery ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.filters button { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 16px; cursor: pointer; }
+.filters button.on { border-color: var(--stone); color: var(--stone); background: #171612; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.grid figure { margin: 0; }
+.grid figcaption { font-size: 16px; color: var(--muted); padding-top: 6px; }
+
+/* ---------- FAQ ---------- */
+details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+summary { cursor: pointer; color: var(--stone); font-size: 21px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; float: right; color: var(--muted); }
+details[open] summary::after { content: "\2013"; }
+details p { margin: 10px 0 0; }
+
+/* ---------- Contact / footer ---------- */
+.contact { text-align: center; }
+.contact .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 30px; text-align: center; }
+.contact .grid3 a { text-decoration: none; }
+.contact .label { text-transform: uppercase; letter-spacing: 2px; font-size: 14px; color: var(--muted); }
+.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 28px; }
+.socials a { color: var(--muted); text-decoration: none; letter-spacing: 1px; }
+.socials a:hover { color: var(--stone); }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 15px; }
+
+/* ---------- Blog ---------- */
+.posts { display: grid; gap: 18px; }
+.post-meta { font-size: 15px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+article.post { max-width: 70ch; }
+article.post p { margin: 0 0 16px; }

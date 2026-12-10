@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ané Remmers | Skull Artist | AR Skulls</title>
+<meta name="description" content="Hand-painted skulls by Ané Remmers, skull artist in Johannesburg. Where hunting meets artistry.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Ané Remmers<br>Skull Artist</h1>
+      <p class="tagline">Where hunting meets artistry</p>
+      <div class="btns"><a class="btn solid" href="https://quote.arskulls.com">Get a quote</a><a class="btn line" href="services.html">My services</a></div>
+      <div class="pic" data-src="img/hero.jpg" data-alt="Hand-painted skull by Ané Remmers"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div>
+        <h2>Hand-painted skulls</h2>
+        <p class="lead">I'm a self-taught skull artist in Johannesburg. I turn hunting trophies and African animal skulls into one-of-a-kind artwork, painted by hand on properly cleaned European mounts.</p>
+        <div class="btns"><a class="btn line" href="about.html">About me</a></div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Hunting trophies</h3><p>Your trophy, painted to honour the hunt.</p></div>
+        <div class="card"><h3>Pet memorials</h3><p>A lasting, beautiful tribute.</p></div>
+        <div class="card"><h3>Skulls for sale</h3><p>Finished pieces, ready to take home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Available artwork</h2>
+      <div class="grid" id="available"></div>
+    </div>
+  </section>
+</main>
+
+<script src="content.js?v=1"></script>
+<script>
+  document.getElementById("available").innerHTML = window.AVAILABLE.map(function (a) {
+    return '<figure><div class="pic" data-src="' + a.file + '" data-alt="' + a.title + '"></div><figcaption><strong>' + a.title + "</strong><br>" + a.text + "</figcaption></figure>";
+  }).join("");
+</script>
+<script src="site.js?v=1"></script>
+</body>
+</html>
