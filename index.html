@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <main>
@@ -54,13 +54,13 @@
   </section>
 </main>
 
-<script src="content.js?v=2"></script>
+<script src="content.js?v=3"></script>
 <script>
   document.getElementById("available").innerHTML = window.AVAILABLE.map(function (a) {
     return '<a class="piece" href="artwork.html?id=' + a.id + '"><div class="pic" data-src="' + a.file + '" data-alt="' + a.title.replace(/"/g, "&quot;") + '"></div>' +
       '<div class="piece-t">' + a.title + '</div><div class="muted">' + a.price + '</div><div class="more">Read more</div></a>';
   }).join("");
 </script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
