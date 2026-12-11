@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <main>
@@ -19,7 +19,7 @@
       <h1>Ané<br>Remmers<br>Skull Artist</h1>
       <p class="tagline">Where hunting meets artistry</p>
       <div class="btns"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfQ9z0qShfvWob7qsg_RwXpuuv-7hec4V25VyEInNgTpGNNXQ/viewform?usp=sf_link">Work with me</a><a class="btn line" href="https://quote.arskulls.com">Get a quote</a></div>
-      <div class="pic" data-src="img/Stories.jpg" data-alt="Painted skull by Ané Remmers"></div>
+      <div class="pic"><img src="img/Stories.jpg" alt="Painted skull by Ané Remmers" fetchpriority="high"></div>
       <p class="lead" style="margin:36px auto 0">Hunting trophies and other African animal skulls turned into works of art by Johannesburg skull artist Ané Remmers.</p>
     </div>
   </section>
@@ -54,13 +54,13 @@
   </section>
 </main>
 
-<script src="content.js?v=4"></script>
+<script src="content.js?v=5"></script>
 <script>
   document.getElementById("available").innerHTML = window.AVAILABLE.map(function (a) {
     return '<a class="piece" href="artwork.html?id=' + a.id + '"><div class="pic" data-src="' + a.file + '" data-alt="' + a.title.replace(/"/g, "&quot;") + '"></div>' +
       '<div class="piece-t">' + a.title + '</div><div class="muted">' + a.price + '</div><div class="more">Read more</div></a>';
   }).join("");
 </script>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

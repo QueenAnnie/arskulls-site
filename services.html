@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <main>
@@ -86,12 +86,12 @@
     </div>
   </section>
 </main>
-<script src="content.js?v=4"></script>
+<script src="content.js?v=5"></script>
 <script>
   document.getElementById("quotes").innerHTML = window.TESTIMONIALS.map(function (q) {
     return '<blockquote class="card">' + q[1].split("\n").map(function (l) { return "<p>" + l + "</p>"; }).join("") + "<cite>~ " + q[0] + "</cite></blockquote>";
   }).join("");
 </script>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

@@ -122,7 +122,7 @@ blockquote.card { margin: 0; }
 blockquote.card p { margin: 0 0 10px; font-style: italic; }
 blockquote cite { color: var(--stone); font-style: normal; letter-spacing: 1px; }
 /* About photo: keep faces in view when the frame crops the picture */
-.pic[data-src="img/about_pic.jpg"] img { object-position: center 30%; }
+.about-pic img { object-position: center 30%; }
 
 /* ---------- Match Skull Quote's typography ---------- */
 html, body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -136,3 +136,6 @@ h3 { font-weight: 400; font-size: 21px; letter-spacing: 2px; }
 summary { font-size: 19px; }
 .btn { font-size: 18px; }
 footer { font-size: 17px; letter-spacing: 1px; }
+
+/* Modern Web Guidance: keep text the same size while the fallback font is showing, so nothing jumps. */
+body { font-size-adjust: from-font; }

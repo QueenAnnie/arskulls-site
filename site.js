@@ -73,4 +73,11 @@
     });
   };
   window.fillPics();
+  // Photos written straight into the page (the big first-screen ones) get the same placeholder if missing.
+  document.querySelectorAll(".pic > img").forEach(function (img) {
+    var box = img.parentNode;
+    if (box.hasAttribute("data-src")) return;
+    var miss = function () { box.innerHTML = '<div class="ph"><div>' + SKULL + "Photo coming soon</div></div>"; };
+    if (img.complete && img.naturalWidth === 0) miss(); else img.addEventListener("error", miss);
+  });
 })();
